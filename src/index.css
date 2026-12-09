@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Mulish", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream-accent: #EAE1D8;
+  --color-cream-soft: #F8EFE6;
+  --color-charcoal-deep: #2B2927;
+  --color-light-primary: #161513;
+  --color-light-primary-container: #2B2927;
+  --color-light-on-primary-container: #F5F0EC;
+  --color-light-secondary-container: #E6E1DF;
+  --color-light-surface: #FDF8F7;
+  --color-light-surface-low: #F7F3F2;
+  --color-light-surface-lowest: #FFFFFF;
+  --color-light-surface-variant: #EAE1D8;
+  --color-light-on-surface: #1C1B1B;
+  --color-light-on-surface-variant: #4B4640;
+  --color-light-outline: #7C766F;
+  --color-light-outline-variant: #CDC5BD;
+  --color-light-inverse-primary: #CBC5C2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+}
+
+@keyframes gentle-ripple {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.7;
+  }
+}
+
+.ripple-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentle-ripple 6s ease-in-out infinite;
+}
+
+.ripple-ring-delayed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gentle-ripple 6s ease-in-out 1.8s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ripple-ring,
+  .ripple-ring-delayed {
+    animation: none;
+  }
+}
